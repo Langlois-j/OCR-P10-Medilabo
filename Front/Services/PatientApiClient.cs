@@ -25,4 +25,24 @@ public sealed class PatientApiClient(IHttpClientFactory httpClientFactory) : IPa
         return await response.Content.ReadFromJsonAsync<PagedResult<PatientSummary>>(cancellationToken)
             ?? throw new InvalidOperationException("Empty response from the gateway.");
     }
+    public async Task<PatientSummary> GetPatientAsync(
+        int id,
+        string? token,
+        CancellationToken cancellationToken)
+    {
+        var client = httpClientFactory.CreateClient("Gateway");
+
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"patients/{id}");
+        if (!string.IsNullOrEmpty(token))
+        {
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        }
+
+        using var response = await client.SendAsync(request, cancellationToken);
+        response.EnsureSuccessStatusCode();
+
+        return await response.Content.ReadFromJsonAsync<PatientSummary>(cancellationToken)
+            ?? throw new InvalidOperationException("Empty response from the gateway.");
+    }
+
 }

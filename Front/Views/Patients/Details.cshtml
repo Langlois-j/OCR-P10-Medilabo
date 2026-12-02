@@ -1,0 +1,45 @@
+@model PatientSummary
+@{
+    ViewData["Title"] = $"{Model.FirstName} {Model.LastName}";
+    var today = DateOnly.FromDateTime(DateTime.Today);
+    var age = today.Year - Model.BirthDate.Year;
+    if (Model.BirthDate > today.AddYears(-age))
+    {
+        age--;
+    }
+}
+
+<section aria-labelledby="patient-title">
+    <div class="page-heading">
+        <div class="page-heading__copy">
+            <h1 id="patient-title">@Model.FirstName @Model.LastName</h1>
+        </div>
+        <a class="button button--secondary" asp-controller="Patients" asp-action="Index">Retour à la liste</a>
+    </div>
+
+    <div class="summary-card">
+        <dl>
+            <dt>Né(e) le</dt>
+            <dd>@Model.BirthDate.ToString("dd/MM/yyyy") (@age ans)</dd>
+            <dt>Genre</dt>
+            <dd>
+                @if (Model.Gender == "F")
+                {
+                    <span class="chip chip--female">Femme</span>
+                }
+                else if (Model.Gender == "M")
+                {
+                    <span class="chip chip--male">Homme</span>
+                }
+                else
+                {
+                    @Model.Gender
+                }
+            </dd>
+            <dt>Adresse</dt>
+            <dd>@(Model.Address ?? "Non renseignée")</dd>
+            <dt>Téléphone</dt>
+            <dd>@(Model.PhoneNumber ?? "Non renseigné")</dd>
+        </dl>
+    </div>
+</section>

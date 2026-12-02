@@ -9,4 +9,8 @@ public interface IPatientApiClient
         int pageSize,
         string? token,
         CancellationToken cancellationToken);
+    Task<PatientSummary> GetPatientAsync(
+    int id,
+    string? token,
+    CancellationToken cancellationToken);
 }
