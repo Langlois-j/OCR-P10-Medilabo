@@ -319,3 +319,4 @@ body:has(#style-compact:checked) .button--detail { width: 2.75rem; min-height: 2
     .pagination { min-height: 3.75rem; padding-inline: 0.35rem; }
     .site-footer p { width: min(100% - 1.25rem, 70rem); }
 }
+.app-layout--bare { grid-template-columns: minmax(0, 1fr); }

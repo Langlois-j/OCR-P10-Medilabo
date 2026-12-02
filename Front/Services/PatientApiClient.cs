@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Headers;
 using Front.Models;
 
@@ -25,7 +26,7 @@ public sealed class PatientApiClient(IHttpClientFactory httpClientFactory) : IPa
         return await response.Content.ReadFromJsonAsync<PagedResult<PatientSummary>>(cancellationToken)
             ?? throw new InvalidOperationException("Empty response from the gateway.");
     }
-    public async Task<PatientSummary> GetPatientAsync(
+    public async Task<PatientSummary?> GetPatientAsync(
         int id,
         string? token,
         CancellationToken cancellationToken)
@@ -37,8 +38,12 @@ public sealed class PatientApiClient(IHttpClientFactory httpClientFactory) : IPa
         {
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         }
-
         using var response = await client.SendAsync(request, cancellationToken);
+        if (response.StatusCode == HttpStatusCode.NotFound)
+        {
+            return null;
+        }
+
         response.EnsureSuccessStatusCode();
 
         return await response.Content.ReadFromJsonAsync<PatientSummary>(cancellationToken)
