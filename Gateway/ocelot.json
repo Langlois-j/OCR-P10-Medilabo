@@ -32,7 +32,7 @@
         "AuthenticationProviderKey": "Bearer",
         "AllowedScopes": []
       }
-},
+    },
     // --- AuthService (S1) : route publique, sans authentification ---
     {
       "UpstreamPathTemplate": "/auth/login",
