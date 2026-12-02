@@ -9,20 +9,12 @@
     }
 }
 
-<section aria-labelledby="patient-title">
-    <div class="page-heading">
-        <div class="page-heading__copy">
-            <h1 id="patient-title">@Model.FirstName @Model.LastName</h1>
-        </div>
-        <a class="button button--secondary" asp-controller="Patients" asp-action="Index">Retour à la liste</a>
-    </div>
-
-    <div class="summary-card">
-        <dl>
-            <dt>Né(e) le</dt>
-            <dd>@Model.BirthDate.ToString("dd/MM/yyyy") (@age ans)</dd>
-            <dt>Genre</dt>
-            <dd>
+<section class="patient-detail" aria-labelledby="patient-title">
+    <header class="patient-detail__heading">
+        <div class="patient-detail__identity">
+            <h1 id="patient-title"><span class="patient-detail__last-name">@Model.LastName</span> <span class="patient-detail__first-name">@Model.FirstName</span></h1>
+            <div class="patient-detail__meta">
+                <span class="patient-age">@age ans</span>
                 @if (Model.Gender == "F")
                 {
                     <span class="chip chip--female">Femme</span>
@@ -33,13 +25,45 @@
                 }
                 else
                 {
-                    @Model.Gender
+                    <span class="chip">@Model.Gender</span>
                 }
-            </dd>
-            <dt>Adresse</dt>
-            <dd>@(Model.Address ?? "Non renseignée")</dd>
-            <dt>Téléphone</dt>
-            <dd>@(Model.PhoneNumber ?? "Non renseigné")</dd>
-        </dl>
+            </div>
+        </div>
+        <a class="button button--secondary patient-detail__back" asp-controller="Patients" asp-action="Index" aria-label="Retour à la liste des patients" title="Retour à la liste des patients" onclick="if (document.referrer.startsWith(location.origin)) { history.back(); return false; }">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+            <span>Retour</span>
+        </a>
+    </header>
+
+    <div class="patient-detail__layout">
+        <section class="detail-card detail-card--personal" aria-labelledby="personal-info-title">
+            <h2 id="personal-info-title">Informations personnelles</h2>
+            <dl class="detail-facts">
+                <div class="detail-fact">
+                    <dt>Date de naissance</dt>
+                    <dd>@Model.BirthDate.ToString("dd/MM/yyyy")</dd>
+                </div>
+                <div class="detail-fact">
+                    <dt>Adresse</dt>
+                    <dd>@(Model.Address ?? "Non renseignée")</dd>
+                </div>
+                <div class="detail-fact">
+                    <dt>Téléphone</dt>
+                    <dd>@(Model.PhoneNumber ?? "Non renseigné")</dd>
+                </div>
+            </dl>
+        </section>
+
+        <div class="patient-detail__secondary">
+            <section class="detail-card detail-card--risk" aria-labelledby="risk-title">
+                <h2 id="risk-title">Niveau de risque</h2>
+                <p id="risk-level" class="detail-state">Non disponible pour le moment.</p>
+            </section>
+
+            <section class="detail-card detail-card--notes" aria-labelledby="notes-title">
+                <h2 id="notes-title">Notes du médecin</h2>
+                <p id="notes-list" class="detail-state">Aucune note pour le moment.</p>
+            </section>
+        </div>
     </div>
 </section>
