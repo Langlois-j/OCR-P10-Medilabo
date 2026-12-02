@@ -1,8 +1,4 @@
 {
-  "AuthenticationOptions": {
-    "AuthenticationProviderKey": "Bearer",
-    "AllowedScopes": []
-  },
   "Routes": [
     // --- PatientService (S1) ---
     {
@@ -15,7 +11,11 @@
           "Host": "localhost",
           "Port": 5148
         }
-      ]
+      ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
     },
     {
       "UpstreamPathTemplate": "/patients/{id}",
@@ -27,7 +27,11 @@
           "Host": "localhost",
           "Port": 5148
         }
-      ]
+      ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
     },
     // --- AuthService (S1) : route publique, sans authentification ---
     {
