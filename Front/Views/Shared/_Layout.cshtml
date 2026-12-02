@@ -1,3 +1,7 @@
+@{
+    var appearance = ViewData["Appearance"] as string ?? "light";
+    var season = ViewData["Season"] as string ?? "default";
+}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,13 +11,64 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-   @*  <a asp-controller="Home" asp-action="Index">Medilabo</a> *@
-        <a asp-controller="Patients" asp-action="Index">Medilabo</a>
-    </header>
-    <main>
-        @RenderBody()
-    </main>
+    <div class="app-layout">
+        <aside class="sidebar" aria-label="Navigation et réglages d’affichage">
+            <a class="brand" asp-controller="Patients" asp-action="Index" aria-label="Medilabo, accueil">
+                <span class="brand__name">Medilabo</span>
+            </a>
+            <nav class="primary-nav" aria-label="Navigation principale">
+                <a class="primary-nav__link" asp-controller="Patients" asp-action="Index" aria-current="page">Patients</a>
+            </nav>
+            <details class="display-settings" open>
+                <summary class="display-settings__summary">
+                    <span>Affichage</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+                </summary>
+                <div class="display-settings__panel">
+                    <fieldset class="appearance-picker">
+                        <legend>Mode de couleur</legend>
+                        <label class="appearance-choice" title="Clair">
+                            <input id="appearance-light" type="radio" name="appearance" value="light" form="patients-form" checked="@(appearance == "light")" />
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.5" /><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17.07-7.07-1.41 1.41M6.34 17.66l-1.41 1.41m14.14 0-1.41-1.41M6.34 6.34 4.93 4.93" /></svg>
+                            <span class="visually-hidden">Light</span>
+                        </label>
+                        <label class="appearance-choice" title="Intermédiaire">
+                            <input id="appearance-middle" type="radio" name="appearance" value="middle" form="patients-form" checked="@(appearance == "middle")" />
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 3v3m-6.5.5 2 2m11-2-2 2M4 21h16" /></svg>
+                            <span class="visually-hidden">Middle</span>
+                        </label>
+                        <label class="appearance-choice" title="Sombre">
+                            <input id="appearance-dark" type="radio" name="appearance" value="dark" form="patients-form" checked="@(appearance == "dark")" />
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5 8.5 8.5 0 1 0 20.5 14.1Z" /></svg>
+                            <span class="visually-hidden">Dark</span>
+                        </label>
+                    </fieldset>
+                    <div class="season-control">
+                        <label for="season-theme">Thématique</label>
+                        <select id="season-theme" name="season" form="patients-form">
+                            <option value="default" selected="@(season == "default")">Medilabo (par défaut)</option>
+                            <option value="winter" selected="@(season == "winter")">Hiver</option>
+                            <option value="spring" selected="@(season == "spring")">Printemps</option>
+                            <option value="summer" selected="@(season == "summer")">Été</option>
+                            <option value="autumn" selected="@(season == "autumn")">Automne</option>
+                            <option value="halloween" selected="@(season == "halloween")">Halloween</option>
+                            <option value="christmas" selected="@(season == "christmas")">Noël</option>
+                            <option value="mardi-gras" selected="@(season == "mardi-gras")">Mardi Gras</option>
+                            <option value="easter" selected="@(season == "easter")">Pâques</option>
+                        </select>
+                    </div>
+                </div>
+            </details>
+        </aside>
+        <div class="app-content">
+            <main class="page-shell">
+                @RenderBody()
+            </main>
+            <footer class="site-footer">
+                <p>OpenClassRoom Projet 10 : Développez une solution en microservices pour votre client</p>
+            </footer>
+        </div>
+    </div>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
