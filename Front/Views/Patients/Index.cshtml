@@ -2,40 +2,206 @@
 @{
     ViewData["Title"] = "Patients";
     var lastPage = Math.Max(1, (int)Math.Ceiling(Model.TotalCount / (double)Model.PageSize));
+    var today = DateOnly.FromDateTime(DateTime.Today);
+    var displayMode = Context.Request.Query["display"].ToString();
+    if (displayMode != "compact")
+    {
+        displayMode = "cards";
+    }
+    var appearance = Context.Request.Query["appearance"].ToString();
+    if (appearance != "middle" && appearance != "dark")
+    {
+        appearance = "light";
+    }
+    ViewData["Appearance"] = appearance;
+    var season = Context.Request.Query["season"].ToString();
+    if (season != "winter" && season != "spring" && season != "summer" && season != "autumn" && season != "halloween" && season != "christmas" && season != "mardi-gras" && season != "easter")
+    {
+        season = "default";
+    }
+    ViewData["Season"] = season;
+    var womenOnPage = Model.Items.Count(patient => patient.Gender == "F");
+    var menOnPage = Model.Items.Count(patient => patient.Gender == "M");
 }
 
-<h1>Patients</h1>
+<form id="patients-form" class="patients-form" asp-controller="Patients" asp-action="Index" method="get">
+    <section class="patients" aria-labelledby="patients-title">
+        <div class="page-heading">
+            <div class="page-heading__copy">
+                <h1 id="patients-title">Fiches patients</h1>
+            </div>
+            <fieldset class="theme-picker">
+                <legend>Présentation</legend>
+                <label class="theme-choice" title="Compact"><input id="style-compact" type="radio" name="display" value="compact" checked="@(displayMode == "compact")" /><span class="theme-choice__icon theme-choice__icon--compact" aria-hidden="true"></span><span class="visually-hidden">Compact</span></label>
+                <label class="theme-choice" title="Cartes"><input id="style-cards" type="radio" name="display" value="cards" checked="@(displayMode == "cards")" /><span class="theme-choice__icon theme-choice__icon--cards" aria-hidden="true"></span><span class="visually-hidden">Cartes</span></label>
+            </fieldset>
+        </div>
 
-<table>
-    <thead>
-        <tr>
-            <th>Nom</th>
-            <th>Prénom</th>
-            <th>Date de naissance</th>
-            <th>Genre</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var patient in Model.Items)
-        {
-            <tr>
-                <td>@patient.LastName</td>
-                <td>@patient.FirstName</td>
-                <td>@patient.BirthDate.ToString("dd/MM/yyyy")</td>
-                <td>@patient.Gender</td>
-            </tr>
-        }
-    </tbody>
-</table>
+        <section class="dashboard-summary" aria-label="Synthèse de la patientèle affichée">
+            <article class="summary-card">
+                <p class="summary-card__value">@Model.TotalCount</p>
+                <h2 class="summary-card__label">Patients suivis</h2>
+            </article>
+            <article class="summary-card">
+                <p class="summary-card__value">@womenOnPage</p>
+                <h2 class="summary-card__label">Femmes affichées</h2>
+            </article>
+            <article class="summary-card">
+                <p class="summary-card__value">@menOnPage</p>
+                <h2 class="summary-card__label">Hommes affichés</h2>
+            </article>
+        </section>
 
-<nav>
-    @if (Model.Page > 1)
-    {
-        <a asp-action="Index" asp-route-page="@(Model.Page - 1)">Précédent</a>
-    }
-    <span>Page @Model.Page / @lastPage</span>
-    @if (Model.Page < lastPage)
-    {
-        <a asp-action="Index" asp-route-page="@(Model.Page + 1)">Suivant</a>
-    }
-</nav>
+        <div class="table-panel">
+            <div class="table-scroll">
+                <table class="data-table">
+                    <caption class="visually-hidden">Liste des patients</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Nom</th>
+                            <th scope="col">Prénom</th>
+                            <th scope="col">Date de naissance</th>
+                            <th scope="col">Genre</th>
+                            <th scope="col"><span class="visually-hidden">Détail patient</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var patient in Model.Items)
+                        {
+                            var age = today.Year - patient.BirthDate.Year;
+                            if (patient.BirthDate > today.AddYears(-age))
+                            {
+                                age--;
+                            }
+                            <tr>
+                                <td data-label="Nom">@patient.LastName</td>
+                                <td data-label="Prénom">@patient.FirstName</td>
+                                <td data-label="NÉ(E) LE"><span class="patient-birth-date">@patient.BirthDate.ToString("dd/MM/yyyy")</span><span class="patient-age">@age ans</span></td>
+                                <td data-label="Genre">
+                                    @if (patient.Gender == "F")
+                                    {
+                                        <span class="chip chip--female">Femme</span>
+                                    }
+                                    else if (patient.Gender == "M")
+                                    {
+                                        <span class="chip chip--male">Homme</span>
+                                    }
+                                    else
+                                    {
+                                        @patient.Gender
+                                    }
+                                </td>
+                                <td class="table-action"><button class="button button--detail" type="button" disabled aria-label="Voir la fiche de @patient.FirstName @patient.LastName" title="Détail à valider"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M13 2v7h7M8 13h8M8 17h5" /></svg><span>Ouvrir la fiche</span></button></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <nav class="pagination" aria-label="Pagination des patients">
+                @if (Model.Page > 1)
+                {
+                    <button class="button button--secondary" type="submit" name="page" value="@(Model.Page - 1)" aria-label="Page précédente" title="Précédent"><svg class="pagination__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg></button>
+                }
+                else
+                {
+                    <span class="pagination__spacer" aria-hidden="true"></span>
+                }
+                <span class="pagination__status" aria-current="page">Page @Model.Page / @lastPage</span>
+                @if (Model.Page < lastPage)
+                {
+                    <button class="button button--primary" type="submit" name="page" value="@(Model.Page + 1)" aria-label="Page suivante" title="Suivant"><svg class="pagination__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></button>
+                }
+                else
+                {
+                    <span class="pagination__spacer" aria-hidden="true"></span>
+                }
+            </nav>
+            <p class="visually-hidden" role="status" aria-live="polite" data-page-status></p>
+        </div>
+    </section>
+</form>
+
+@section Scripts {
+    <script>
+        (() => {
+            const formSelector = ".patients-form";
+            const statusSelector = "[data-page-status]";
+            let activeRequest = null;
+
+            async function loadPage(url, updateHistory) {
+                const form = document.querySelector(formSelector);
+                if (!form) return;
+
+                activeRequest?.abort();
+                const request = new AbortController();
+                activeRequest = request;
+                form.setAttribute("aria-busy", "true");
+                const status = form.querySelector(statusSelector);
+                if (status) status.textContent = "Chargement des fiches patients…";
+
+                try {
+                    const response = await fetch(url, {
+                        headers: { Accept: "text/html" },
+                        signal: request.signal
+                    });
+                    if (!response.ok) throw new Error("La page n’a pas pu être chargée.");
+
+                    const pageDocument = new DOMParser().parseFromString(await response.text(), "text/html");
+                    const updatedForm = pageDocument.querySelector(formSelector);
+                    if (!updatedForm) throw new Error("Le contenu de la page est introuvable.");
+
+                    pageDocument.querySelectorAll(".appearance-picker input").forEach(updatedInput => {
+                        const currentInput = document.getElementById(updatedInput.id);
+                        if (currentInput) currentInput.checked = updatedInput.checked;
+                    });
+                    const updatedSeason = pageDocument.querySelector("#season-theme");
+                    const currentSeason = document.querySelector("#season-theme");
+                    if (updatedSeason && currentSeason) currentSeason.value = updatedSeason.value;
+                    form.innerHTML = updatedForm.innerHTML;
+                    form.setAttribute("aria-busy", "false");
+                    if (updateHistory) history.pushState({}, "", url);
+
+                    const pageStatus = form.querySelector(statusSelector);
+                    const currentPage = form.querySelector(".pagination__status")?.textContent.trim();
+                    if (pageStatus) pageStatus.textContent = currentPage ? `${currentPage} chargée.` : "Fiches patients chargées.";
+                    form.querySelector(".page-heading")?.scrollIntoView({ block: "start" });
+                } catch (error) {
+                    if (error.name === "AbortError") return;
+                    form.setAttribute("aria-busy", "false");
+                    if (status) {
+                        status.classList.remove("visually-hidden");
+                        status.classList.add("message", "message--error");
+                        status.textContent = "Impossible de charger les fiches. Réessayez.";
+                    }
+                } finally {
+                    if (activeRequest === request) activeRequest = null;
+                }
+            }
+
+            document.addEventListener("submit", event => {
+                const form = event.target;
+                if (!(form instanceof HTMLFormElement) || !form.matches(formSelector)) return;
+                if (!window.fetch || !window.DOMParser || !window.AbortController) return;
+
+                event.preventDefault();
+                const parameters = new URLSearchParams();
+                new FormData(form).forEach((value, key) => {
+                    if (typeof value === "string") parameters.append(key, value);
+                });
+                const submitter = event.submitter;
+                if (submitter instanceof HTMLButtonElement && submitter.name) {
+                    parameters.set(submitter.name, submitter.value);
+                }
+
+                const url = new URL(form.action, window.location.href);
+                url.search = parameters.toString();
+                loadPage(url, true);
+            });
+
+            window.addEventListener("popstate", () => {
+                loadPage(new URL(window.location.href), false);
+            });
+        })();
+    </script>
+}
