@@ -1,6 +1,7 @@
 @{
     var appearance = ViewData["Appearance"] as string ?? "light";
     var season = ViewData["Season"] as string ?? "default";
+    var hideNavigation = ViewData["HideNavigation"] is true;
 }
 <!DOCTYPE html>
 <html lang="fr">
@@ -11,7 +12,9 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <div class="app-layout">
+    <div class="app-layout@(hideNavigation ? " app-layout--bare" : "")">
+        @if (!hideNavigation)
+        {
         <aside class="sidebar" aria-label="Navigation et réglages d’affichage">
             <a class="brand" asp-controller="Patients" asp-action="Index" aria-label="Medilabo, accueil">
                 <span class="brand__name">Medilabo</span>
@@ -60,6 +63,7 @@
                 </div>
             </details>
         </aside>
+        }
         <div class="app-content">
             <main class="page-shell">
                 @RenderBody()

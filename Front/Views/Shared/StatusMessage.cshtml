@@ -1,0 +1,15 @@
+<section aria-labelledby="status-title">
+    <div class="page-heading">
+        <div class="page-heading__copy">
+            <h1 id="status-title">@ViewData["Title"]</h1>
+        </div>
+        @if (ViewData["HideNavigation"] is not true)
+        {
+            <a class="button button--secondary" asp-controller="Patients" asp-action="Index">Retour</a>
+        }
+    </div>
+
+    <div class="detail-card">
+        <p class="detail-state">@ViewData["Message"]</p>
+    </div>
+</section>
