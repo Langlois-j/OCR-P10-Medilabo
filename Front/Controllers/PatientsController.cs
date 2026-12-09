@@ -3,9 +3,11 @@ using Front.Models;
 using Front.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Front.Controllers;
 
+[Authorize]
 public sealed class PatientsController(IPatientApiClient patientApi) : Controller
 {
     public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationToken = default)
