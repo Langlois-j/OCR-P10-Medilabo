@@ -1,5 +1,8 @@
+using System.Security.Claims;
 using Front.Models;
 using Front.Services;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Front.Controllers;
@@ -31,7 +34,18 @@ public sealed class AccountController(IAuthApiClient authApi) : Controller
             return View(model);
         }
 
-        // TODO(séance 10, étape 2/3): stocker le jeton dans le cookie d'authentification HttpOnly
+        var identity = new ClaimsIdentity(
+            [new Claim(ClaimTypes.Name, model.Username)],
+            CookieAuthenticationDefaults.AuthenticationScheme);
+
+        var properties = new AuthenticationProperties();
+        properties.StoreTokens([new AuthenticationToken { Name = "access_token", Value = token }]);
+
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            new ClaimsPrincipal(identity),
+            properties);
+
         return RedirectToAction("Index", "Patients");
     }
 }
