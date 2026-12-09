@@ -1,0 +1,32 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<section aria-labelledby="login-title">
+    <div class="page-heading">
+        <div class="page-heading__copy">
+            <h1 id="login-title">Authentification requise</h1>
+        </div>
+    </div>
+
+    <div class="detail-card">
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="form-error"></div>
+
+            <div class="form-field">
+                <label asp-for="Username">Nom d'utilisateur</label>
+                <input asp-for="Username" class="form-control" autocomplete="username" />
+                <span asp-validation-for="Username" class="form-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Password">Mot de passe</label>
+                <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="form-error"></span>
+            </div>
+
+            <button type="submit" class="button button--primary">Se connecter</button>
+        </form>
+    </div>
+</section>

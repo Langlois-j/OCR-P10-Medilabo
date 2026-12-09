@@ -4,7 +4,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-
+builder.Services.AddScoped<IAuthApiClient, AuthApiClient>();
 builder.Services.AddHttpClient("Gateway", client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["Gateway:BaseUrl"]
