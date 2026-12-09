@@ -8,7 +8,7 @@ builder.Services.AddScoped<IAuthApiClient, AuthApiClient>();
 builder.Services.AddHttpClient("Gateway", client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["Gateway:BaseUrl"]
-        ?? throw new InvalidOperationException("Gateway:BaseUrl is missing."));
+        ?? throw new InvalidOperationException("Gateway:BaseUrl est manquant."));
 });
 builder.Services.AddScoped<IPatientApiClient, PatientApiClient>();
 

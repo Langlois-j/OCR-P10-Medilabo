@@ -24,7 +24,7 @@ public sealed class PatientApiClient(IHttpClientFactory httpClientFactory) : IPa
         response.EnsureSuccessStatusCode();
 
         return await response.Content.ReadFromJsonAsync<PagedResult<PatientSummary>>(cancellationToken)
-            ?? throw new InvalidOperationException("Empty response from the gateway.");
+            ?? throw new InvalidOperationException("La réponse du serveur est vide.");
     }
     public async Task<PatientSummary?> GetPatientAsync(
         int id,
@@ -47,7 +47,7 @@ public sealed class PatientApiClient(IHttpClientFactory httpClientFactory) : IPa
         response.EnsureSuccessStatusCode();
 
         return await response.Content.ReadFromJsonAsync<PatientSummary>(cancellationToken)
-            ?? throw new InvalidOperationException("Empty response from the gateway.");
+            ?? throw new InvalidOperationException("La réponse du serveur est vide.");
     }
 
 }

@@ -18,14 +18,14 @@ public class JwtTokenService : ITokenService
     public JwtTokenService(IConfiguration configuration)
     {
         var key = configuration["Jwt:Key"]
-            ?? throw new InvalidOperationException("Jwt:Key is missing.");
+            ?? throw new InvalidOperationException("Jwt:Key est manquant.");
         _issuer = configuration["Jwt:Issuer"]
-            ?? throw new InvalidOperationException("Jwt:Issuer is missing.");
+            ?? throw new InvalidOperationException("Jwt:Issuer est manquant.");
         _audience = configuration["Jwt:Audience"]
-            ?? throw new InvalidOperationException("Jwt:Audience is missing.");
+            ?? throw new InvalidOperationException("Jwt:Audience est manquant.");
         var minutes = int.Parse(
             configuration["Jwt:ExpirationMinutes"]
-                ?? throw new InvalidOperationException("Jwt:ExpirationMinutes is missing."),
+                ?? throw new InvalidOperationException("Jwt:ExpirationMinutes est manquant."),
             CultureInfo.InvariantCulture);
 
         _credentials = new SigningCredentials(
