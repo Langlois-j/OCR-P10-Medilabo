@@ -320,3 +320,47 @@ body:has(#style-compact:checked) .button--detail { width: 2.75rem; min-height: 2
     .site-footer p { width: min(100% - 1.25rem, 70rem); }
 }
 .app-layout--bare { grid-template-columns: minmax(0, 1fr); }
+.auth-panel {
+    width: min(100%, 26rem);
+    margin-inline: auto;
+}
+
+.auth-form {
+    display: grid;
+    gap: var(--space-4);
+}
+.password-field {
+    position: relative;
+}
+
+    .password-field .form-control {
+        padding-right: 3rem;
+    }
+
+.password-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: inline-flex;
+    width: 2.75rem;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+    .password-toggle:hover {
+        color: var(--text);
+    }
+
+    .password-toggle svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .password-toggle[aria-pressed="false"] [data-icon="hide"], .password-toggle[aria-pressed="true"] [data-icon="show"] {
+        display: none;
+    }
