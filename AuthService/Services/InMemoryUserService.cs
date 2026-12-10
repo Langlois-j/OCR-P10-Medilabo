@@ -17,7 +17,7 @@ public class InMemoryUserService : IUserService
 
         var hash = _hasher.HashPassword(new User { Username = username, PasswordHash = string.Empty }, password);
 
-        _users = new Dictionary<string, User>(StringComparer.Ordinal)
+        _users = new Dictionary<string, User>(StringComparer.OrdinalIgnoreCase)
         {
             [username] = new User { Username = username, PasswordHash = hash },
         };
