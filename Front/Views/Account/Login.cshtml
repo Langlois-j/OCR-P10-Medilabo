@@ -1,0 +1,58 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<section class="auth-panel" aria-labelledby="login-title">
+    <div class="page-heading">
+        <div class="page-heading__copy">
+            <h1 id="login-title">Authentification requise</h1>
+        </div>
+    </div>
+
+    <div class="detail-card">
+        <form asp-action="Login" method="post" class="auth-form">
+            <div asp-validation-summary="ModelOnly" class="form-error"></div>
+
+            <div class="form-field">
+                <label asp-for="Username">Nom d'utilisateur</label>
+                <input asp-for="Username" class="form-control" autocomplete="username" />
+                <span asp-validation-for="Username" class="form-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Password">Mot de passe</label>
+                <div class="password-field">
+                    <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                    <button type="button" class="password-toggle" aria-label="Afficher le mot de passe" aria-pressed="false" data-password-toggle>
+                        <svg data-icon="show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <svg data-icon="hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12A3 3 0 1 1 9.88 9.88" />
+                            <line x1="1" y1="1" x2="23" y2="23" />
+                        </svg>
+                    </button>
+                </div>
+                <span asp-validation-for="Password" class="form-error"></span>
+            </div>
+
+            <button type="submit" class="button button--primary">Se connecter</button>
+        </form>
+    </div>
+</section>
+@section Scripts {
+    <script>
+        const toggle = document.querySelector('[data-password-toggle]');
+        const input = document.getElementById('Password');
+        if (toggle instanceof HTMLButtonElement && input instanceof HTMLInputElement) {
+            toggle.addEventListener('click', () => {
+                const visible = input.type === 'password';
+                input.type = visible ? 'text' : 'password';
+                toggle.setAttribute('aria-pressed', String(visible));
+                toggle.setAttribute('aria-label', visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+            });
+        }
+    </script>
+}

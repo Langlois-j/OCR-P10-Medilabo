@@ -11,9 +11,9 @@ public class InMemoryUserService : IUserService
     public InMemoryUserService(IConfiguration configuration)
     {
         var username = configuration["Auth:DemoUser:Username"]
-            ?? throw new InvalidOperationException("Auth:DemoUser:Username is missing.");
+            ?? throw new InvalidOperationException("Auth:DemoUser:Username est manquant.");
         var password = configuration["Auth:DemoUser:Password"]
-            ?? throw new InvalidOperationException("Auth:DemoUser:Password is missing.");
+            ?? throw new InvalidOperationException("Auth:DemoUser:Password est manquant.");
 
         var hash = _hasher.HashPassword(new User { Username = username, PasswordHash = string.Empty }, password);
 

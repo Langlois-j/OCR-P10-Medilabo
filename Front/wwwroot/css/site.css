@@ -131,7 +131,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .display-settings__summary { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: var(--space-4); cursor: pointer; font-size: 0.9rem; font-weight: 650; list-style: none; }
 .display-settings__summary::-webkit-details-marker { display: none; }
 .display-settings__summary::marker { content: ""; }
-.display-settings__summary svg { width: 1rem; height: 1rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.display-settings__summary svg { width: 1rem; height: 1rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8px; }
 .display-settings[open] .display-settings__summary svg { transform: rotate(180deg); }
 .display-settings__panel { display: grid; gap: var(--space-4); padding-top: var(--space-3); }
 .appearance-picker { display: flex; gap: var(--space-2); margin: 0; padding: 0; border: 0; }
@@ -139,7 +139,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .appearance-choice { position: relative; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid rgb(255 255 255 / 25%); border-radius: 50%; color: var(--sidebar-muted); cursor: pointer; }
 .appearance-choice:has(input:checked) { border-color: var(--sidebar-text); background: rgb(255 255 255 / 12%); color: var(--sidebar-text); }
 .appearance-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.appearance-choice svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.appearance-choice svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7px; }
 .appearance-choice input:focus-visible + svg { outline: 3px solid var(--focus); outline-offset: 5px; }
 .season-control { display: grid; gap: var(--space-2); color: var(--sidebar-muted); font-size: 0.82rem; font-weight: 650; }
 .season-control select { width: 100%; min-height: 2.75rem; padding: 0.55rem 0.7rem; border: 1px solid rgb(255 255 255 / 28%); border-radius: var(--radius-sm); background: #39312c; color: var(--sidebar-text); font: inherit; }
@@ -188,12 +188,12 @@ h1 { margin: 0; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 500; line-hei
 .button--primary:hover:not(:disabled), .button--secondary:hover:not(:disabled), .button--detail:hover:not(:disabled) { filter: brightness(0.92); }
 button:disabled { cursor: not-allowed; opacity: 0.6; }
 .button--detail { width: 2.5rem; min-height: 2.5rem; padding: 0; }
-.button--detail svg { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.button--detail svg { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7px; }
 .pagination { display: flex; min-height: 4rem; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 0.65rem var(--space-3); }
 .pagination__status { color: var(--muted); font-size: 0.9rem; font-weight: 650; text-align: center; }
 .pagination__spacer { width: 2.75rem; }
 .pagination .button { width: 2.75rem; padding: 0; }
-.pagination__icon { display: block; width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.pagination__icon { display: block; width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8px; }
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); }
 .site-footer p { width: min(100% - 2rem, 70rem); margin: 0 auto; padding-block: 0.8rem; font-size: 0.76rem; line-height: 1.45; text-align: center; }
 
@@ -203,7 +203,7 @@ button:disabled { cursor: not-allowed; opacity: 0.6; }
 .patient-detail__first-name { font-weight: 400; }
 .patient-detail__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
 .patient-detail__back { flex: 0 0 auto; }
-.patient-detail__back svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.patient-detail__back svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8px; }
 .patient-detail__layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: start; gap: var(--space-4); }
 .patient-detail__secondary { display: grid; gap: var(--space-4); }
 .detail-card { min-width: 0; padding: 1.4rem; border: 1px solid var(--line); border-top: 3px solid var(--brand-frame); border-radius: 1.1rem; background: var(--surface); box-shadow: var(--card-shadow); }
@@ -320,3 +320,47 @@ body:has(#style-compact:checked) .button--detail { width: 2.75rem; min-height: 2
     .site-footer p { width: min(100% - 1.25rem, 70rem); }
 }
 .app-layout--bare { grid-template-columns: minmax(0, 1fr); }
+.auth-panel {
+    width: min(100%, 26rem);
+    margin-inline: auto;
+}
+
+.auth-form {
+    display: grid;
+    gap: var(--space-4);
+}
+.password-field {
+    position: relative;
+}
+
+    .password-field .form-control {
+        padding-right: 3rem;
+    }
+
+.password-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: inline-flex;
+    width: 2.75rem;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+    .password-toggle:hover {
+        color: var(--text);
+    }
+
+    .password-toggle svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .password-toggle[aria-pressed="false"] [data-icon="hide"], .password-toggle[aria-pressed="true"] [data-icon="show"] {
+        display: none;
+    }
