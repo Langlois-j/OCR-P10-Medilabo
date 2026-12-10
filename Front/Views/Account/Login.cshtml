@@ -46,11 +46,13 @@
     <script>
         const toggle = document.querySelector('[data-password-toggle]');
         const input = document.getElementById('Password');
-        toggle.addEventListener('click', () => {
-            const visible = input.type === 'password';
-            input.type = visible ? 'text' : 'password';
-            toggle.setAttribute('aria-pressed', String(visible));
-            toggle.setAttribute('aria-label', visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
-        });
+        if (toggle instanceof HTMLButtonElement && input instanceof HTMLInputElement) {
+            toggle.addEventListener('click', () => {
+                const visible = input.type === 'password';
+                input.type = visible ? 'text' : 'password';
+                toggle.setAttribute('aria-pressed', String(visible));
+                toggle.setAttribute('aria-label', visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+            });
+        }
     </script>
 }
