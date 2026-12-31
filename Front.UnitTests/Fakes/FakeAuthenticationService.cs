@@ -4,8 +4,16 @@ using Microsoft.AspNetCore.Http;
 
 namespace Front.UnitTests.Fakes;
 
-public sealed class FakeAuthenticationService(string? accessToken) : IAuthenticationService
+public sealed class FakeAuthenticationService(string? accessToken = null) : IAuthenticationService
 {
+    public int SignInCount { get; private set; }
+
+    public string? LastSignInScheme { get; private set; }
+
+    public ClaimsPrincipal? LastSignInPrincipal { get; private set; }
+
+    public AuthenticationProperties? LastSignInProperties { get; private set; }
+
     public Task<AuthenticateResult> AuthenticateAsync(HttpContext context, string? scheme)
     {
         var properties = new AuthenticationProperties();
@@ -24,8 +32,18 @@ public sealed class FakeAuthenticationService(string? accessToken) : IAuthentica
     public Task ForbidAsync(HttpContext context, string? scheme, AuthenticationProperties? properties) =>
         throw new NotSupportedException();
 
-    public Task SignInAsync(HttpContext context, string? scheme, ClaimsPrincipal principal, AuthenticationProperties? properties) =>
-        throw new NotSupportedException();
+    public Task SignInAsync(
+        HttpContext context,
+        string? scheme,
+        ClaimsPrincipal principal,
+        AuthenticationProperties? properties)
+    {
+        SignInCount++;
+        LastSignInScheme = scheme;
+        LastSignInPrincipal = principal;
+        LastSignInProperties = properties;
+        return Task.CompletedTask;
+    }
 
     public Task SignOutAsync(HttpContext context, string? scheme, AuthenticationProperties? properties) =>
         throw new NotSupportedException();
